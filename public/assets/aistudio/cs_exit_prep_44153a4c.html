@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS Exit Prep</title>
+<style>
+:root {
+  --navy: #12243a;
+  --blue: #2459d3;
+  --blue-dark: #1d46a8;
+  --mint: #dff7ed;
+  --paper: #f5f7fb;
+  --card: #ffffff;
+  --ink: #172337;
+  --muted: #66748a;
+  --line: #e0e6ef;
+  --good: #16784b;
+  --bad: #b83232;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, select { font: inherit; }
+.topbar { background: var(--navy); color: white; padding: 16px max(20px, calc((100% - 1100px)/2)); display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:-.3px; }
+.brand-mark { width:38px; height:38px; display:grid; place-items:center; background:#dff7ed; color:#12243a; border-radius:12px; font-weight:900; }
+.brand small { display:block; color:#bdc9dc; font-size:11px; font-weight:500; letter-spacing:.3px; margin-top:2px; }
+.language { color:white; background:#243951; border:1px solid #496078; border-radius:10px; padding:9px 12px; }
+main { width:min(1100px, calc(100% - 32px)); margin:28px auto 60px; }
+.hero { background:linear-gradient(120deg, #17365b, #2459d3); color:white; padding:30px; border-radius:22px; display:grid; grid-template-columns:1.4fr .6fr; gap:22px; align-items:center; overflow:hidden; }
+.eyebrow { text-transform:uppercase; font-size:11px; font-weight:800; letter-spacing:1.5px; color:#bdebdc; }
+h1 { margin:9px 0 10px; font-size:clamp(27px, 4vw, 42px); letter-spacing:-1.2px; line-height:1.1; }
+.hero p { margin:0; color:#e0eaff; line-height:1.65; max-width:620px; }
+.hero-art { display:flex; align-items:center; justify-content:center; min-height:130px; }
+.orbit { width:150px; height:150px; border:1px solid #83a9ff; border-radius:50%; display:grid; place-items:center; position:relative; background:#ffffff0b; }
+.orbit:before,.orbit:after { content:""; position:absolute; inset:17px; border:1px dashed #a5c0ff; border-radius:50%; }
+.orbit:after { inset:42px; background:#dff7ed; border:0; }
+.orbit span { z-index:1; font-size:38px; color:#17365b; }
+.stats { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 26px; }
+.stat { background:var(--card); border:1px solid var(--line); border-radius:15px; padding:16px; }
+.stat strong { display:block; font-size:22px; letter-spacing:-.5px; }
+.stat span { color:var(--muted); font-size:12px; }
+.section-head { display:flex; align-items:end; justify-content:space-between; gap:12px; margin:26px 0 14px; }
+h2 { margin:0; font-size:22px; letter-spacing:-.5px; }
+.section-head p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+.exam-layout { display:grid; grid-template-columns:minmax(0,1fr) 280px; gap:18px; align-items:start; }
+.panel { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:22px; box-shadow:0 6px 20px #12243a08; }
+.exam-meta { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-bottom:16px; border-bottom:1px solid var(--line); color:var(--muted); font-size:13px; }
+.pill { background:#edf2ff; color:#234db0; border-radius:999px; padding:6px 10px; font-size:11px; font-weight:800; }
+.timer { font-variant-numeric:tabular-nums; color:var(--navy); font-size:16px; font-weight:800; background:#f0f5ff; border-radius:10px; padding:9px 12px; }
+.progress-track { height:6px; background:#edf0f6; border-radius:99px; margin:17px 0 23px; overflow:hidden; }
+.progress-fill { height:100%; width:0%; background:var(--blue); transition:width .2s; }
+.q-number { font-size:12px; color:var(--muted); font-weight:800; text-transform:uppercase; letter-spacing:1px; }
+.question { font-size:20px; font-weight:750; line-height:1.45; margin:10px 0 18px; }
+.options { display:grid; gap:10px; }
+.option { display:flex; gap:12px; align-items:flex-start; padding:13px 14px; border:1px solid var(--line); border-radius:12px; cursor:pointer; transition:.15s; }
+.option:hover { border-color:#9ab2f5; background:#f8faff; }
+.option input { margin-top:4px; accent-color:var(--blue); }
+.option.selected { border-color:var(--blue); background:#f0f4ff; }
+.option span { line-height:1.45; }
+.actions { display:flex; justify-content:space-between; gap:10px; margin-top:22px; }
+.btn { border:0; border-radius:11px; padding:12px 16px; font-weight:750; cursor:pointer; }
+.btn:disabled { opacity:.4; cursor:not-allowed; }
+.btn-primary { color:white; background:var(--blue); }
+.btn-primary:hover { background:var(--blue-dark); }
+.btn-light { color:var(--ink); background:#eef1f6; }
+.btn-full { width:100%; }
+.sidebar h3 { margin:0 0 13px; font-size:15px; }
+.question-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:7px; }
+.qjump { border:1px solid var(--line); background:white; border-radius:9px; padding:9px 0; cursor:pointer; font-weight:700; color:var(--muted); }
+.qjump.current { background:var(--blue); color:white; border-color:var(--blue); }
+.qjump.answered { border-color:#7bc8a7; background:#e5f8ef; color:#176943; }
+.side-note { background:#f6f8fc; border-radius:12px; padding:13px; color:var(--muted); font-size:12px; line-height:1.55; margin-top:16px; }
+.result { display:none; }
+.result.show { display:block; }
+.score-ring { width:125px; height:125px; border-radius:50%; border:10px solid #dff7ed; display:grid; place-items:center; margin:8px auto 16px; text-align:center; }
+.score-ring strong { font-size:29px; display:block; }
+.score-ring span { font-size:11px; color:var(--muted); }
+.result-summary { text-align:center; padding:14px 0 22px; }
+.result-summary h2 { font-size:27px; }
+.result-summary p { color:var(--muted); }
+.review-item { border-top:1px solid var(--line); padding:16px 0; }
+.review-item h4 { margin:0 0 9px; line-height:1.5; }
+.review-answer { font-size:13px; line-height:1.6; }
+.correct { color:var(--good); font-weight:800; }
+.incorrect { color:var(--bad); font-weight:800; }
+footer { text-align:center; color:var(--muted); font-size:12px; padding:22px 12px 0; }
+.hidden { display:none !important; }
+@media (max-width:760px) {
+  .hero { grid-template-columns:1fr; padding:24px; }
+  .hero-art { display:none; }
+  .stats { gap:8px; }
+  .stat { padding:12px; }
+  .stat strong { font-size:19px; }
+  .exam-layout { grid-template-columns:1fr; }
+  .sidebar { order:-1; }
+  .sidebar .panel { padding:16px; }
+  .question-grid { grid-template-columns:repeat(10,1fr); }
+  .panel { padding:17px; }
+}
+@media (max-width:430px) {
+  .question-grid { grid-template-columns:repeat(5,1fr); }
+  .stats { grid-template-columns:1fr; }
+  .stat { display:flex; justify-content:space-between; align-items:center; }
+  .actions .btn { padding:11px 12px; }
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="brand-mark">CS</div><div>CS Exit Prep<small>COMPUTER SCIENCE • EXAM PRACTICE</small></div></div>
+  <select id="language" class="language" aria-label="Choose language">
+    <option value="en">English</option>
+    <option value="am">አማርኛ (Amharic)</option>
+  </select>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <div class="eyebrow" data-en="Your next step starts here" data-am="ቀጣዩ ደረጃዎ እዚህ ይጀምራል">Your next step starts here</div>
+      <h1 data-en="Prepare smarter.<br>Walk in confident." data-am="በብልሃት ተዘጋጁ።<br>በራስ መተማመን ይፈተኑ።">Prepare smarter.<br>Walk in confident.</h1>
+      <p data-en="Practice core Computer Science topics with a timed mock exam, track your score, and review explanations after you finish." data-am="የኮምፒውተር ሳይንስ ዋና ዋና ርዕሶችን በጊዜ ገደብ ይለማመዱ፣ ውጤትዎን ይመልከቱ፣ ከጨረሱ በኋላም ማብራሪያዎችን ያንብቡ።">Practice core Computer Science topics with a timed mock exam, track your score, and review explanations after you finish.</p>
+    </div>
+    <div class="hero-art"><div class="orbit"><span>⌘</span></div></div>
+  </section>
+
+  <section class="stats" aria-label="Exam information">
+    <div class="stat"><strong id="stat-questions">8</strong><span data-en="Sample questions" data-am="የልምምድ ጥያቄዎች">Sample questions</span></div>
+    <div class="stat"><strong>10 min</strong><span data-en="Practice timer" data-am="የልምምድ ጊዜ">Practice timer</span></div>
+    <div class="stat"><strong>2</strong><span data-en="Languages" data-am="ቋንቋዎች">Languages</span></div>
+  </section>
+
+  <div class="section-head">
+    <div><h2 data-en="Mock exam" data-am="የሙከራ ፈተና">Mock exam</h2><p data-en="Choose one answer for each question." data-am="ለእያንዳንዱ ጥያቄ አንድ መልስ ይምረጡ።">Choose one answer for each question.</p></div>
+    <span class="pill" data-en="BEGINNER DEMO" data-am="የጀማሪ ምሳሌ">BEGINNER DEMO</span>
+  </div>
+
+  <section id="exam" class="exam-layout">
+    <div class="panel">
+      <div class="exam-meta"><span id="question-count">QUESTION 1 OF 8</span><div class="timer" id="timer" aria-live="polite">10:00</div></div>
+      <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+      <div id="question-area"></div>
+      <div class="actions">
+        <button class="btn btn-light" id="prev-btn" type="button">← Previous</button>
+        <button class="btn btn-primary" id="next-btn" type="button">Next question →</button>
+      </div>
+      <button class="btn btn-primary btn-full hidden" id="submit-btn" type="button" style="margin-top:14px">Submit exam</button>
+    </div>
+    <aside class="sidebar">
+      <div class="panel">
+        <h3 data-en="Question navigator" data-am="የጥያቄ መምረጫ">Question navigator</h3>
+        <div class="question-grid" id="question-grid"></div>
+        <div class="side-note" data-en="Demo note: These are sample learning questions, not official exit-exam questions. Your answers are kept only in this browser session." data-am="ማስታወሻ፦ እነዚህ ለመማር የተዘጋጁ ምሳሌ ጥያቄዎች ናቸው፤ ኦፊሴላዊ የመውጫ ፈተና ጥያቄዎች አይደሉም። መልሶችዎ በዚህ የአሳሽ ክፍለ ጊዜ ብቻ ይቀመጣሉ።">Demo note: These are sample learning questions, not official exit-exam questions. Your answers are kept only in this browser session.</div>
+      </div>
+    </aside>
+  </section>
+
+  <section id="results" class="result panel" aria-live="polite">
+    <div class="result-summary">
+      <div class="score-ring"><div><strong id="score-percent">0%</strong><span data-en="YOUR SCORE" data-am="ውጤትዎ">YOUR SCORE</span></div></div>
+      <h2 id="result-title">Exam complete!</h2>
+      <p id="result-message"></p>
+      <p><strong id="score-fraction">0 / 8 correct</strong></p>
+      <button class="btn btn-primary" id="retry-btn" type="button">Try again</button>
+    </div>
+    <h3 data-en="Answer review" data-am="የመልስ ግምገማ">Answer review</h3>
+    <div id="review-list"></div>
+  </section>
+  <footer>CS Exit Prep • <span data-en="Learning prototype — verify content with your course materials." data-am="የመማሪያ ምሳሌ — ይዘቱን ከትምህርት ማስታወሻዎቻችሁ ጋር ያረጋግጡ።">Learning prototype — verify content with your course materials.</span></footer>
+</main>
+<script>
+const questions = [
+  {topic:"Database Systems", q:"Which database property ensures that a transaction is completed fully or not at all?", am:"አንድ የዳታቤዝ ግብይት ሙሉ በሙሉ እንዲፈጸም ወይም ጨርሶ እንዳይፈጸም የሚያረጋግጠው ባህሪ የትኛው ነው?", options:["Consistency","Atomicity","Isolation","Durability"], optsAm:["ወጥነት (Consistency)","ሙሉነት (Atomicity)","መለያየት (Isolation)","ዘላቂነት (Durability)"], answer:1, explanation:"Atomicity means a transaction happens completely or is rolled back completely.", explanationAm:"Atomicity ማለት ግብይቱ ሙሉ በሙሉ ይፈጸማል ወይም ሙሉ በሙሉ ይመለሳል ማለት ነው።"},
+  {topic:"Networking", q:"Which protocol is commonly used to securely browse websites?", am:"ድረ-ገጾችን በደህንነት ለማየት በብዛት የሚጠቀምበት ፕሮቶኮል የትኛው ነው?", options:["FTP","HTTP","HTTPS","SMTP"], optsAm:["FTP","HTTP","HTTPS","SMTP"], answer:2, explanation:"HTTPS uses TLS to protect data exchanged between a browser and a website.", explanationAm:"HTTPS በአሳሽና በድረ-ገጽ መካከል የሚላከውን መረጃ ለመጠበቅ TLS ይጠቀማል።"},
+  {topic:"Operating Systems", q:"What is the main purpose of CPU scheduling in an operating system?", am:"በኦፕሬቲንግ ሲስተም ውስጥ የCPU scheduling ዋና ዓላማ ምንድነው?", options:["Choose which process runs next","Encrypt all files","Create database tables","Increase monitor resolution"], optsAm:["ቀጥሎ የሚሰራውን process መምረጥ","ሁሉንም ፋይሎች መመስጠር","የዳታቤዝ ሰንጠረዦችን መፍጠር","የስክሪን ጥራትን መጨመር"], answer:0, explanation:"CPU scheduling selects a ready process to receive CPU time.", explanationAm:"CPU scheduling ከተዘጋጁ processes መካከል CPU ቀጥሎ የሚሰጠውን ይመርጣል።"},
+  {topic:"Algorithms", q:"What is the time complexity of binary search on a sorted array?", am:"በቅደም ተከተል በተደረደረ array ላይ binary search የጊዜ ውስብስብነት ምንድነው?", options:["O(n)","O(n²)","O(log n)","O(1) always"], optsAm:["O(n)","O(n²)","O(log n)","ሁልጊዜ O(1)"], answer:2, explanation:"Binary search halves the remaining search range at each step, giving O(log n) time.", explanationAm:"Binary search በእያንዳንዱ ደረጃ የፍለጋውን ክልል በግማሽ ይቀንሳል፤ ስለዚህ O(log n) ነው።"},
+  {topic:"Programming", q:"In object-oriented programming, what is encapsulation?", am:"በobject-oriented programming ውስጥ encapsulation ምንድነው?", options:["Combining data and methods while controlling access","Running a program many times","Sorting an array","Connecting two networks"], optsAm:["ዳታንና ዘዴዎችን በአንድ ላይ ማዋሃድና መዳረሻን መቆጣጠር","ፕሮግራምን ብዙ ጊዜ ማስኬድ","array መደርደር","ሁለት ኔትወርኮችን ማገናኘት"], answer:0, explanation:"Encapsulation bundles data with related methods and controls how internal state is accessed.", explanationAm:"Encapsulation ዳታን ከእሱ ጋር የተያያዙ ዘዴዎች ጋር ያዋህዳል፤ ውስጣዊ ዳታውን ማን እንደሚያገኝም ይቆጣጠራል።"},
+  {topic:"Software Engineering", q:"Which activity is most directly associated with software testing?", am:"ከሶፍትዌር ሙከራ ጋር በቀጥታ የተያያዘው ተግባር የትኛው ነው?", options:["Checking whether software behaves as expected","Choosing a company logo","Buying computer hardware","Writing meeting minutes"], optsAm:["ሶፍትዌሩ እንደተጠበቀው መስራቱን መፈተሽ","የድርጅት አርማ መምረጥ","የኮምፒውተር መሳሪያ መግዛት","የስብሰባ ማስታወሻ መጻፍ"], answer:0, explanation:"Testing executes or evaluates software to find defects and check requirements.", explanationAm:"Testing ስህተቶችን ለማግኘትና መስፈርቶቹ መሟላታቸውን ለማረጋገጥ ሶፍትዌሩን ይፈትሻል።"},
+  {topic:"Data Structures", q:"Which data structure follows the Last In, First Out (LIFO) principle?", am:"Last In, First Out (LIFO) መርህን የሚከተለው የዳታ መዋቅር የትኛው ነው?", options:["Queue","Stack","Graph","Linked list only"], optsAm:["Queue","Stack","Graph","Linked list ብቻ"], answer:1, explanation:"A stack removes the most recently added item first.", explanationAm:"Stack በመጨረሻ የገባውን ንጥል መጀመሪያ ያወጣል።"},
+  {topic:"Cybersecurity", q:"What is the safest response to an unexpected email asking for your password?", am:"የይለፍ ቃልዎን የሚጠይቅ ያልተጠበቀ ኢሜይል ሲደርስዎ ደህንነቱ የተጠበቀው ምላሽ ምንድነው?", options:["Reply with your password","Click every link","Ignore/report it and verify through an official channel","Forward it to all classmates"], optsAm:["የይለፍ ቃልዎን መላክ","ሁሉንም ሊንኮች መጫን","ችላ ማለት/ሪፖርት ማድረግና በይፋዊ መንገድ ማረጋገጥ","ለሁሉም የክፍል ጓደኞች ማስተላለፍ"], answer:2, explanation:"Legitimate services should not ask you to send your password by email. Verify independently.", explanationAm:"ትክክለኛ አገልግሎቶች የይለፍ ቃልዎን በኢሜይል እንዲልኩ መጠየቅ የለባቸውም። በተለየ ይፋዊ መንገድ ያረጋግጡ።"}
+];
+
+const uiText = {
+  en: { previous:"← Previous", next:"Next question →", submit:"Submit exam", confirm:"Submit your exam now?", q:"QUESTION", of:"OF", unanswered:"Unanswered", complete:"Exam complete!", score:"correct", resultGood:"Good work! Review the explanations to strengthen your knowledge.", resultTry:"Keep practicing. Review the explanations and try again.", timeUp:"Time is up! Your answers have been submitted.", retry:"Try again", yourAnswer:"Your answer:", correctAnswer:"Correct answer:", notAnswered:"Not answered", explanation:"Explanation:", minutes:"min", review:"Answer review", correct:"Correct", incorrect:"Incorrect" },
+  am: { previous:"← ቀዳሚ", next:"ቀጣይ ጥያቄ →", submit:"ፈተናውን አስገባ", confirm:"ፈተናውን አሁን ማስገባት ይፈልጋሉ?", q:"ጥያቄ", of:"ከ", unanswered:"ያልተመለሰ", complete:"ፈተናው ተጠናቋል!", score:"ትክክል", resultGood:"ጥሩ ስራ! እውቀትዎን ለማጠናከር ማብራሪያዎቹን ይመልከቱ።", resultTry:"ተጨማሪ ይለማመዱ። ማብራሪያዎቹን አንብበው እንደገና ይሞክሩ።", timeUp:"ጊዜው አልቋል! መልሶችዎ ተልከዋል።", retry:"እንደገና ይሞክሩ", yourAnswer:"የእርስዎ መልስ፦", correctAnswer:"ትክክለኛው መልስ፦", notAnswered:"አልተመለሰም", explanation:"ማብራሪያ፦", minutes:"ደቂቃ", review:"የመልስ ግምገማ", correct:"ትክክል", incorrect:"ትክክል አይደለም" }
+};
+let current = 0;
+let answers = Array(questions.length).fill(null);
+let secondsLeft = 600;
+let timerId = null;
+let finished = false;
+let lang = "en";
+const $ = id => document.getElementById(id);
+const t = key => uiText[lang][key];
+
+function renderQuestion() {
+  const item = questions[current];
+  $("question-count").textContent = `${t("q")} ${current + 1} ${t("of")} ${questions.length}`;
+  $("progress").style.width = `${((current + 1) / questions.length) * 100}%`;
+  const question = lang === "am" ? item.am : item.q;
+  const options = lang === "am" ? item.optsAm : item.options;
+  $("question-area").innerHTML = `<div class="q-number">${item.topic}</div><div class="question">${question}</div><div class="options">${options.map((option, index) => `<label class="option ${answers[current] === index ? "selected" : ""}"><input type="radio" name="answer" value="${index}" ${answers[current] === index ? "checked" : ""}><span><strong>${String.fromCharCode(65 + index)}.</strong> ${option}</span></label>`).join("")}</div>`;
+  document.querySelectorAll('input[name="answer"]').forEach(input => input.addEventListener("change", event => {
+    answers[current] = Number(event.target.value);
+    renderQuestion();
+    renderGrid();
+  }));
+  $("prev-btn").disabled = current === 0;
+  $("next-btn").classList.toggle("hidden", current === questions.length - 1);
+  $("submit-btn").classList.toggle("hidden", current !== questions.length - 1);
+  $("prev-btn").textContent = t("previous");
+  $("next-btn").textContent = t("next");
+  $("submit-btn").textContent = t("submit");
+  renderGrid();
+}
+function renderGrid() {
+  $("question-grid").innerHTML = questions.map((_, i) => `<button type="button" class="qjump ${i === current ? "current" : ""} ${answers[i] !== null ? "answered" : ""}" aria-label="Question ${i+1}" data-index="${i}">${i+1}</button>`).join("");
+  document.querySelectorAll(".qjump").forEach(button => button.addEventListener("click", () => { current = Number(button.dataset.index); renderQuestion(); }));
+}
+function updateTimer() {
+  const mins = Math.floor(secondsLeft / 60).toString().padStart(2,"0");
+  const secs = (secondsLeft % 60).toString().padStart(2,"0");
+  $("timer").textContent = `${mins}:${secs}`;
+  $("timer").style.color = secondsLeft <= 60 ? "var(--bad)" : "var(--navy)";
+  if (secondsLeft <= 0) { clearInterval(timerId); finishExam(true); return; }
+  secondsLeft--;
+}
+function finishExam(timeUp = false) {
+  if (finished) return;
+  if (!timeUp && !confirm(t("confirm"))) return;
+  finished = true;
+  clearInterval(timerId);
+  const correct = questions.reduce((sum, question, i) => sum + (answers[i] === question.answer ? 1 : 0), 0);
+  const percent = Math.round((correct / questions.length) * 100);
+  $("exam").classList.add("hidden");
+  $("results").classList.add("show");
+  $("score-percent").textContent = `${percent}%`;
+  $("result-title").textContent = t("complete");
+  $("result-message").textContent = timeUp ? t("timeUp") : (percent >= 70 ? t("resultGood") : t("resultTry"));
+  $("score-fraction").textContent = `${correct} / ${questions.length} ${t("score")}`;
+  $("review-list").innerHTML = questions.map((question, i) => {
+    const opts = lang === "am" ? question.optsAm : question.options;
+    const prompt = lang === "am" ? question.am : question.q;
+    const explanation = lang === "am" ? question.explanationAm : question.explanation;
+    const chosen = answers[i] === null ? t("notAnswered") : `${String.fromCharCode(65 + answers[i])}. ${opts[answers[i]]}`;
+    const isCorrect = answers[i] === question.answer;
+    return `<div class="review-item"><h4>${i+1}. ${prompt}</h4><div class="review-answer"><div class="${isCorrect ? "correct" : "incorrect"}">${isCorrect ? "✓ " + t("correct") : "✕ " + t("incorrect")}</div><p><strong>${t("yourAnswer")}</strong> ${chosen}</p><p><strong>${t("correctAnswer")}</strong> ${String.fromCharCode(65 + question.answer)}. ${opts[question.answer]}</p><p><strong>${t("explanation")}</strong> ${explanation}</p></div></div>`;
+  }).join("");
+  $("results").scrollIntoView({behavior:"smooth", block:"start"});
+}
+function startExam() {
+  current = 0; answers = Array(questions.length).fill(null); secondsLeft = 600; finished = false;
+  $("exam").classList.remove("hidden"); $("results").classList.remove("show");
+  updateTimer(); clearInterval(timerId); timerId = setInterval(updateTimer, 1000);
+  renderQuestion();
+}
+$("prev-btn").addEventListener("click", () => { if (current > 0) { current--; renderQuestion(); } });
+$("next-btn").addEventListener("click", () => { if (current < questions.length - 1) { current++; renderQuestion(); } });
+$("submit-btn").addEventListener("click", () => finishExam(false));
+$("retry-btn").addEventListener("click", startExam);
+$("language").addEventListener("change", event => {
+  lang = event.target.value;
+  document.documentElement.lang = lang === "am" ? "am" : "en";
+  document.querySelectorAll("[data-en][data-am]").forEach(element => {
+    element.innerHTML = element.dataset[lang];
+  });
+  renderQuestion();
+  if (finished) $("retry-btn").textContent = t("retry");
+});
+startExam();
+</script>
+</body>
+</html>

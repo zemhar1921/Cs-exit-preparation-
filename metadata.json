@@ -1,0 +1,6 @@
+{
+  "name": "CS Exit Prep",
+  "description": "Bilingual (English and Amharic) Computer Science exit exam practice platform with timed mock exams, instant practice mode, topic filtering, review flags, and detailed score breakdowns.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

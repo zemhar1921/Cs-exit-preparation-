@@ -1,0 +1,270 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "Student Profile",
+      "description": "Private student profile linked to a Google Auth UID and composite school/student ID key.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9][A-Z0-9/-]{2,23}$"
+        },
+        "studentKey": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "indexId": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 12
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["student"]
+        },
+        "totalAttempts": {
+          "type": "integer"
+        },
+        "studySessionsCount": {
+          "type": "integer"
+        },
+        "bestPercent": {
+          "type": "integer"
+        },
+        "lastActivityMode": {
+          "type": "string",
+          "enum": ["none", "timed", "practice"]
+        },
+        "lastActivityTopic": {
+          "type": "string",
+          "enum": [
+            "none",
+            "all",
+            "dbms",
+            "networking",
+            "os",
+            "algorithms",
+            "programming",
+            "se",
+            "ds",
+            "security",
+            "automata",
+            "ai",
+            "architecture"
+          ]
+        },
+        "lastActivityAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "studentId",
+        "studentKey",
+        "indexId",
+        "schoolCode",
+        "name",
+        "email",
+        "role",
+        "totalAttempts",
+        "studySessionsCount",
+        "bestPercent",
+        "lastActivityMode",
+        "lastActivityTopic",
+        "lastActivityAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudentIndex": {
+      "title": "Student ID Index",
+      "description": "PII-free uniqueness lock ensuring one Google account per authorized school code and student ID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "schoolCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 12
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9][A-Z0-9/-]{2,23}$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "schoolCode", "studentId", "createdAt"]
+    },
+    "ExamAttempt": {
+      "title": "Exam Attempt",
+      "description": "Completed timed mock exam or practice study session record visible to the student owner and app owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentKey": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 40
+        },
+        "schoolCode": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 12
+        },
+        "studentId": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 24,
+          "pattern": "^[A-Z0-9][A-Z0-9/-]{2,23}$"
+        },
+        "studentName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["timed", "practice"]
+        },
+        "topicId": {
+          "type": "string",
+          "enum": [
+            "all",
+            "dbms",
+            "networking",
+            "os",
+            "algorithms",
+            "programming",
+            "se",
+            "ds",
+            "security",
+            "automata",
+            "ai",
+            "architecture"
+          ]
+        },
+        "correct": {
+          "type": "integer"
+        },
+        "total": {
+          "type": "integer"
+        },
+        "percent": {
+          "type": "integer"
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "timeUsedSeconds": {
+          "type": "integer"
+        },
+        "breakdown": {
+          "type": "array"
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "uid",
+        "studentKey",
+        "schoolCode",
+        "studentId",
+        "studentName",
+        "mode",
+        "topicId",
+        "correct",
+        "total",
+        "percent",
+        "passed",
+        "timeUsedSeconds",
+        "breakdown",
+        "completedAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "Admin Role Marker",
+      "description": "Server-managed admin access document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        }
+      },
+      "required": ["uid"]
+    }
+  },
+  "firestore": {
+    "/students/{uid}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile documents containing PII (email, name) and latest study/exam activity stats."
+    },
+    "/studentIndex/{indexId}": {
+      "schema": { "$ref": "#/entities/StudentIndex" },
+      "description": "PII-free uniqueness lock documents mapping normalized schoolCode + studentId to a single student UID."
+    },
+    "/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/ExamAttempt" },
+      "description": "Immutable completed exam and practice study records scoped to each student and readable by the app owner."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Read-only admin marker documents managed externally in Firebase Console."
+    }
+  }
+}
